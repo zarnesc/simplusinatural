@@ -444,6 +444,71 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* BLACK NOVEMBER */
+.promo-only { display: none; }
+body.promo-on .promo-only { display: revert; }
+body.promo-on .regular-only { display: none; }
+
+.promo-hero-tag {
+  align-self: flex-start;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: #FAF7F2; background: rgba(74,46,32,0.85);
+  border: 1px solid var(--blush);
+  padding: 0.45rem 1rem; margin-bottom: 1.25rem;
+}
+.promo-strip {
+  background: var(--deep-brown); color: var(--blush);
+  text-align: center; font-size: 0.78rem; letter-spacing: 0.08em;
+  padding: 0.85rem 1.25rem; margin-bottom: 2rem;
+}
+.promo-strip strong { color: #FAF7F2; font-weight: 400; }
+.promo-badge {
+  position: absolute; top: 1rem; right: 1rem; z-index: 5;
+  background: var(--accent); color: #FAF7F2;
+  font-size: 0.7rem; letter-spacing: 0.1em; padding: 0.3rem 0.7rem;
+}
+@media (max-width: 540px) {
+  .promo-hero-tag { align-self: center; text-align: center; }
+}
+/* BARA BLACK NOVEMBER */
+:root { --promo-h: 0px; }
+body.promo-on { --promo-h: 38px; }
+
+.promo-bar { display: none; }
+
+body.promo-on .promo-bar {
+  display: flex; align-items: center; justify-content: center;
+  position: fixed; top: 0; left: 0; right: 0;
+  height: var(--promo-h);
+  z-index: 101;
+  background: var(--deep-brown);
+  border-bottom: 1px solid rgba(232,201,184,0.2);
+  color: var(--blush);
+  font-size: 0.72rem; letter-spacing: 0.1em;
+  text-align: center; text-decoration: none;
+  padding: 0 1rem;
+}
+.promo-bar strong { color: #FAF7F2; font-weight: 400; }
+.promo-bar:hover { color: #FAF7F2; }
+
+/* Desktop: meniul fix coboară sub bară */
+@media (min-width: 901px) {
+  body.promo-on { padding-top: calc(10px + var(--promo-h)); }
+  body.promo-on nav { top: var(--promo-h); }
+}
+
+/* Tabletă și telefon: bara stă în pagină, nu fixă */
+@media (max-width: 900px) {
+  body.promo-on .promo-bar {
+    position: relative;
+    margin-top: -10px;           /* anulează padding-top: 10px de pe body */
+    height: auto;
+    min-height: var(--promo-h);
+    padding: 0.45rem 1rem;
+    font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.35;
+  }
+}
+
   /* GALLERY */
   .gallery { padding: 7rem 5rem; background: var(--warm-white); }
   .gallery-header { text-align: center; margin-bottom: 3rem; }
@@ -1189,7 +1254,9 @@
 </script>
 </head>
 <body>
-
+<a href="#servicii" class="promo-bar">
+  <span><strong>Black November</strong> · −20% la analiza cromatică · 1–30 noiembrie</span>
+</a>
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:0.6rem;text-decoration:none;">
@@ -1223,6 +1290,7 @@
 <!-- HERO -->
 <section class="hero">
   <div class="hero-text">
+    <p class="promo-only promo-hero-tag">Black November · −20% la serviciile ce includ analiza cromatică · 1–30 noiembrie</p>
     <p class="hero-eyebrow">Makeup Artist &amp; Consultant Analiză Cromatică Brasov</p>
     <h1 class="hero-title">
       Frumusețea ta,<br>
@@ -1284,6 +1352,10 @@
     <p class="section-eyebrow">Ce ofer</p>
     <h2 class="section-title">Servicii</h2>
   </div>
+  
+  <div class="promo-only promo-strip">
+  <strong>Black November</strong> · −20% la serviciile cu analiză cromatică · 1–30 noiembrie · cod <strong>NOV20</strong>
+</div>
 
   <!-- TAB-URI -->
   <div class="services-tabs">
@@ -1301,8 +1373,16 @@
             <img src="./images/DSC_7447.jpg" alt="Analiza Cromatică" class="service-img">
             <h3 class="service-name">Analiza Cromatică</h3>
             <p class="service-desc">Descoperă subtipologia ta prin metoda 4x4 Color System și paleta personalizată de culori care te avantajează cel mai bine.</p>
-            <span class="service-tag">Consultație individuală (750 lei)</span>
+			<span class="promo-only promo-badge">−20%</span>
+            <!-- span class="service-tag">Consultație individuală (750 lei)</span> -->
+			<span class="service-tag">
+  <span class="regular-only">Consultație individuală (750 lei)</span>
+  <span class="promo-only"><s>750</s> 600 lei · Black November</span>
+</span>
             <p class="flip-hint">↻ click pentru detalii</p>
+			
+
+
           </div>
           <div class="service-card-back">
             <h3 class="service-name">Analiza Cromatică</h3>
@@ -1316,6 +1396,10 @@
             <a href="analiza-cromatica-brasov.html" class="back-more-link">Despre Analiza Cromatică →</a>
             <span class="service-price">750 lei</span>
             <a href="#contact" class="btn-flip">Programează acum</a>
+			<span class="service-price">
+  <span class="regular-only">750 lei</span>
+  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">750</s> 600 lei</span>
+</span>
           </div>
         </div>
       </div>
@@ -1454,9 +1538,15 @@
       <img src="./images/image (1.1).jpg" alt="BFF Package" class="service-img">
       <h3 class="service-name">BFF Package</h3>
       <p class="service-desc">Vin împreună cu cea mai bună prietenă și descoperiți amândouă culorile care vă avantajează — o experiență unică, relaxată și memorabilă.</p>
-      <span class="service-tag">Duo Session (1200 lei)</span>
+      <!--span class="service-tag">Duo Session (1200 lei)</span> -->
+		  <span class="promo-only promo-badge">−20%</span>
+	  <span class="service-tag">
+
+  <span class="promo-only"><s>1200</s> 960 lei · Black November</span>
       <p class="flip-hint">↻ click pentru detalii</p>
+
     </div>
+	
     <div class="service-card-back">
       <h3 class="service-name">BFF Package</h3>
       <div class="divider"></div>
@@ -1467,7 +1557,12 @@
       <p class="service-detail">✓ Durata: 2 - 2.5 ore</p>
       <p class="service-detail">✓ Economisești 300 lei față de 2 sesiuni separate</p>
       <span class="service-price">1200 lei</span>
+	  
       <a href="#contact" class="btn-flip">Programează acum</a>
+	  <span class="service-price">
+  <span class="regular-only">750 lei</span>
+  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1200</s> 960 lei</span>
+</span>
     </div>
   </div>
 </div>
@@ -1478,7 +1573,11 @@
             <img src="./images/image (5.1).jpg" alt="Curs Automachiaj" class="service-img">
              <h3 class="service-name">Color & Makeup Session</h3>
             <p class="service-desc">Combinăm analiza cromatică cu o lecție practică de automachiaj, astfel încât să știi exact ce produse și tehnici se potrivesc tipului tău.</p>
-            <span class="service-tag">Analiză Cromatică &amp; Automachiaj (1000 lei)</span>
+            <!--span class="service-tag">Analiză Cromatică &amp; Automachiaj (1000 lei)</span> -->
+			 <span class="promo-only promo-badge">−20%</span>
+	  <span class="service-tag">
+
+  <span class="promo-only"><s>1000</s> 800 lei · Black November</span>
             <p class="flip-hint">↻ click pentru detalii</p>
           </div>
           <div class="service-card-back">
@@ -1492,6 +1591,11 @@
             <p class="service-detail">✓ Paleta personalizată de culori</p>
             <span class="service-price">1000 lei</span>
             <a href="#contact" class="btn-flip">Programează acum</a>
+			<span class="service-price">
+  <span class="regular-only">750 lei</span>
+  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1000</s> 800 lei</span>
+</span>
+			
           </div>
         </div>
       </div>
@@ -1693,6 +1797,10 @@
 		<option>Analiză Cromatică + Automachiaj</option>
       </select>
     </div>
+	<div class="form-group">
+  <label>Cod promoțional (opțional)</label>
+  <input type="text" name="promo_code">
+</div>
     <div class="form-group">
       <label>Mesaj</label>
       <textarea name="message" rows="3" placeholder="Spune-mi mai multe despre ce îți dorești..."></textarea>
@@ -1823,6 +1931,10 @@ document.querySelectorAll('.service-card').forEach(card => {
       document.querySelectorAll('.service-card').forEach(card => card.classList.remove('flipped'));
     });
   });
+  const now = new Date();
+if (now >= new Date('2026-10-31T00:00:00') && now <= new Date('2026-11-30T23:59:59')) {
+  document.body.classList.add('promo-on');
+}
 </script>
 </body>
 </html>

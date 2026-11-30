@@ -472,11 +472,11 @@ body.promo-on .regular-only { display: none; }
 }
 /* BARA BLACK NOVEMBER */
 :root { --promo-h: 0px; }
-body.promo-on { --promo-h: 38px; }
+body.bar-on { --promo-h: 38px; }
 
 .promo-bar { display: none; }
 
-body.promo-on .promo-bar {
+body.bar-on .promo-bar {
   display: flex; align-items: center; justify-content: center;
   position: fixed; top: 0; left: 0; right: 0;
   height: var(--promo-h);
@@ -493,13 +493,14 @@ body.promo-on .promo-bar {
 
 /* Desktop: meniul fix coboară sub bară */
 @media (min-width: 901px) {
-  body.promo-on { padding-top: calc(10px + var(--promo-h)); }
-  body.promo-on nav { top: var(--promo-h); }
+  body.bar-on { padding-top: calc(10px + var(--promo-h)); }
+  body.bar-on nav { top: var(--promo-h); }
+  body.bar-on section[id] { scroll-margin-top: var(--promo-h); }
 }
 
 /* Tabletă și telefon: bara stă în pagină, nu fixă */
 @media (max-width: 900px) {
-  body.promo-on .promo-bar {
+  body.bar-on .promo-bar {
     position: relative;
     margin-top: -10px;           /* anulează padding-top: 10px de pe body */
     height: auto;
@@ -507,6 +508,21 @@ body.promo-on .promo-bar {
     padding: 0.45rem 1rem;
     font-size: 0.68rem; letter-spacing: 0.06em; line-height: 1.35;
   }
+}
+
+/* CADOURI DE CRĂCIUN */
+.xmas-teaser { background: var(--deep-brown); padding: 3rem 5rem; }
+.xmas-teaser[hidden] { display: none; }
+.xmas-teaser-in { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2.5rem; }
+.xmas-eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--blush); margin-bottom: 0.6rem; }
+.xmas-teaser h2 { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 300; color: #FAF7F2; line-height: 1.15; margin-bottom: 0.6rem; }
+.xmas-teaser h2 em { font-style: italic; color: var(--blush); }
+.xmas-text { color: rgba(250, 247, 242, 0.75); font-size: 0.95rem; max-width: 560px; }
+.xmas-btn { flex-shrink: 0; display: inline-block; background: var(--blush); color: var(--deep-brown); padding: 0.95rem 2.2rem; font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none; transition: background 0.3s; }
+.xmas-btn:hover { background: #FAF7F2; }
+@media (max-width: 900px) {
+  .xmas-teaser { padding: 2.5rem 2rem; }
+  .xmas-teaser-in { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
 }
 
   /* GALLERY */
@@ -1254,9 +1270,35 @@ body.promo-on .promo-bar {
 </script>
 </head>
 <body>
-<a href="#servicii" class="promo-bar">
+<a href="#servicii" class="promo-bar" id="promoBar">
   <span><strong>Black November</strong> · −20% la analiza cromatică · 1–30 noiembrie</span>
 </a>
+<script>
+  // Calendar campanii: bara de sus, oferta Black November și secțiunea de cadouri se schimbă singure.
+  // Previzualizare: ?preview=cadouri (bară de Crăciun + secțiune) sau ?promo=preview (Black November).
+  (function () {
+    var now = new Date(), q = window.location.search;
+    var from = function (s) { return new Date(s + 'T00:00:00'); };
+    var to = function (s) { return new Date(s + 'T23:59:59'); };
+    var preview  = /[?&]preview=cadouri/.test(q);
+    var blackNov = (now >= from('2026-11-01') && now <= to('2026-11-30')) || /[?&]promo=preview/.test(q);
+    var xmas     = (now >= from('2026-12-01') && now <= to('2026-12-24')) || preview;
+    var after    = now >= from('2026-12-25') && now <= to('2027-01-31');
+    var teaser   = (now >= from('2026-11-25') && now <= to('2026-12-24')) || preview;
+
+    if (blackNov) document.body.classList.add('promo-on');   // oferta −20%: bandă, insigne, prețuri
+    var bar = document.getElementById('promoBar');
+    if (xmas) {
+      bar.href = 'vouchere-cadou-craciun.html';
+      bar.querySelector('span').innerHTML = '<strong>Cadoul fără să ghicești</strong> · Vouchere cadou de Crăciun';
+    } else if (after) {
+      bar.href = '#contact';
+      bar.querySelector('span').innerHTML = '<strong>Ai primit un voucher?</strong> · Programează-te';
+    }
+    if (blackNov || xmas || after) document.body.classList.add('bar-on');
+    if (teaser) document.getElementById('xmasTeaser').hidden = false;
+  })();
+</script>
 <!-- NAV -->
 <nav>
   <a href="#" class="nav-logo" style="display:flex;align-items:center;gap:0.6rem;text-decoration:none;">
@@ -1266,6 +1308,7 @@ body.promo-on .promo-bar {
   <ul class="nav-links">
     <li><a href="#despre">Despre</a></li>
     <li><a href="#servicii">Servicii</a></li>
+    <li><a href="vouchere-cadou-craciun.html">Cadouri</a></li>
     <li><a href="#portofoliu">Portofoliu</a></li>
     <li><a href="#testimoniale">Testimoniale</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -1282,6 +1325,7 @@ body.promo-on .promo-bar {
   <button class="mobile-menu-close" id="menuClose">&#x2715;</button>
   <a href="#despre" class="menu-link">Despre mine</a>
   <a href="#servicii" class="menu-link">Servicii</a>
+  <a href="vouchere-cadou-craciun.html" class="menu-link">Cadouri</a>
   <a href="#portofoliu" class="menu-link">Portofoliu</a>
   <a href="#testimoniale" class="menu-link">Testimoniale</a>
   <a href="#contact" class="menu-link">Contact</a>
@@ -1310,6 +1354,18 @@ body.promo-on .promo-bar {
     <div class="hero-photo-area">
       <img class="hero-real-photo" src="./images/DSC_7591.jpg" alt="Adriana Zărnescu">
     </div>
+  </div>
+</section>
+
+<!-- CADOURI DE CRĂCIUN (apare automat 27 nov – 24 dec) -->
+<section class="xmas-teaser" id="xmasTeaser" hidden>
+  <div class="xmas-teaser-in">
+    <div>
+      <p class="xmas-eyebrow">Vouchere cadou · Crăciun 2026</p>
+      <h2>Cadoul fără <em>să ghicești</em></h2>
+      <p class="xmas-text">Analiză cromatică, curs de automachiaj sau machiaj de eveniment, într-o cutiuță ivoire cu margine aurie. O experiență, deja ambalată.</p>
+    </div>
+    <a href="vouchere-cadou-craciun.html" class="xmas-btn">Vezi voucherele</a>
   </div>
 </section>
 
@@ -1394,12 +1450,11 @@ body.promo-on .promo-bar {
             <p class="service-detail">✓ Paleta personalizată de culori</p>
             <p class="service-detail">✓ Recomandări pentru haine, accesorii și machiaj</p>
             <a href="analiza-cromatica-brasov.html" class="back-more-link">Despre Analiza Cromatică →</a>
-            <span class="service-price">750 lei</span>
+            <span class="service-price">
+              <span class="regular-only">750 lei</span>
+              <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">750</s> 600 lei</span>
+            </span>
             <a href="#contact" class="btn-flip">Programează acum</a>
-			<span class="service-price">
-  <span class="regular-only">750 lei</span>
-  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">750</s> 600 lei</span>
-</span>
           </div>
         </div>
       </div>
@@ -1538,11 +1593,11 @@ body.promo-on .promo-bar {
       <img src="./images/image (1.1).jpg" alt="BFF Package" class="service-img">
       <h3 class="service-name">BFF Package</h3>
       <p class="service-desc">Vin împreună cu cea mai bună prietenă și descoperiți amândouă culorile care vă avantajează — o experiență unică, relaxată și memorabilă.</p>
-      <!--span class="service-tag">Duo Session (1200 lei)</span> -->
-		  <span class="promo-only promo-badge">−20%</span>
-	  <span class="service-tag">
-
-  <span class="promo-only"><s>1200</s> 960 lei · Black November</span>
+      <span class="promo-only promo-badge">−20%</span>
+      <span class="service-tag">
+        <span class="regular-only">Duo Session (1200 lei)</span>
+        <span class="promo-only"><s>1200</s> 960 lei · Black November</span>
+      </span>
       <p class="flip-hint">↻ click pentru detalii</p>
 
     </div>
@@ -1555,14 +1610,12 @@ body.promo-on .promo-bar {
       <p class="service-detail">✓ Comparați paletele și înțelegeți diferențele</p>
       <p class="service-detail">✓ Recomandări de culori individuale</p>
       <p class="service-detail">✓ Durata: 2 - 2.5 ore</p>
-      <p class="service-detail">✓ Economisești 300 lei față de 2 sesiuni separate</p>
-      <span class="service-price">1200 lei</span>
-	  
-      <a href="#contact" class="btn-flip">Programează acum</a>
-	  <span class="service-price">
-  <span class="regular-only">750 lei</span>
-  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1200</s> 960 lei</span>
-</span>
+      <p class="service-detail">✓ <span class="regular-only">Economisești 300 lei față de 2 sesiuni separate</span><span class="promo-only">Economisești 240 lei față de 2 sesiuni separate</span></p>
+      <span class="service-price">
+              <span class="regular-only">1200 lei</span>
+              <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1200</s> 960 lei</span>
+            </span>
+            <a href="#contact" class="btn-flip">Programează acum</a>
     </div>
   </div>
 </div>
@@ -1573,11 +1626,11 @@ body.promo-on .promo-bar {
             <img src="./images/image (5.1).jpg" alt="Curs Automachiaj" class="service-img">
              <h3 class="service-name">Color & Makeup Session</h3>
             <p class="service-desc">Combinăm analiza cromatică cu o lecție practică de automachiaj, astfel încât să știi exact ce produse și tehnici se potrivesc tipului tău.</p>
-            <!--span class="service-tag">Analiză Cromatică &amp; Automachiaj (1000 lei)</span> -->
-			 <span class="promo-only promo-badge">−20%</span>
-	  <span class="service-tag">
-
-  <span class="promo-only"><s>1000</s> 800 lei · Black November</span>
+            <span class="promo-only promo-badge">−20%</span>
+            <span class="service-tag">
+              <span class="regular-only">Analiză Cromatică &amp; Automachiaj (1000 lei)</span>
+              <span class="promo-only"><s>1000</s> 800 lei · Black November</span>
+            </span>
             <p class="flip-hint">↻ click pentru detalii</p>
           </div>
           <div class="service-card-back">
@@ -1589,12 +1642,11 @@ body.promo-on .promo-bar {
             <p class="service-detail">✓ Workshop Automachiaj (produse, tehnică, pensule)</p>
             <p class="service-detail">✓ Recomandări pentru machiaj pe subtipologie</p>
             <p class="service-detail">✓ Paleta personalizată de culori</p>
-            <span class="service-price">1000 lei</span>
+            <span class="service-price">
+              <span class="regular-only">1000 lei</span>
+              <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1000</s> 800 lei</span>
+            </span>
             <a href="#contact" class="btn-flip">Programează acum</a>
-			<span class="service-price">
-  <span class="regular-only">750 lei</span>
-  <span class="promo-only"><s style="font-size:0.6em;opacity:0.55;">1000</s> 800 lei</span>
-</span>
 			
           </div>
         </div>
@@ -1931,10 +1983,6 @@ document.querySelectorAll('.service-card').forEach(card => {
       document.querySelectorAll('.service-card').forEach(card => card.classList.remove('flipped'));
     });
   });
-  const now = new Date();
-if (now >= new Date('2026-10-31T00:00:00') && now <= new Date('2026-11-30T23:59:59')) {
-  document.body.classList.add('promo-on');
-}
 </script>
 </body>
 </html>
